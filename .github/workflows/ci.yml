@@ -1,0 +1,13 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    uses: miguelortiz13/github-workflows/.github/workflows/security-baseline.yml@v0.5.0
+    permissions: { contents: read, pull-requests: read }
